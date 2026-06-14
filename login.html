@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Hidro Fast</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="60" width="60">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="40" width="40">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="login-card">
+            <p>Entre na sua conta</p>
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+                <button type="submit">Entrar</button>
+
+            </form>
+
+            <div class="cadastro">
+                <p>Não possui conta?</p>
+                <a href="/cadastro">Criar conta</a>
+            </div>
+            <div class="voltar">
+                <a href="/">Voltar para o início</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurante or 'Cardápio' }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='cardapio.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="70" width="70">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="36" width="36">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="restaurant-hero">
+        <div class="hero-backdrop"></div>
+        <div class="hero-content">
+            <div class="hero-top">
+                {% if restaurante_imagem %}
+                    <div class="hero-logo">
+                        <img src="{{ url_for('static', filename=restaurante_imagem) }}" alt="{{ restaurante }}" />
+                    </div>
+                {% endif %}
+                <div class="hero-copy">
+                    <div class="hero-title-row">
+                        <h1>{{ restaurante or 'Cardápio' }}</h1>
+                        <span class="hero-rating">4.7 ★</span>
+                    </div>
+                    {% if restaurante_descricao %}
+                        <p>{{ restaurante_descricao }}</p>
+                    {% endif %}
+                    <div class="hero-info-row">
+                        <span>Entrega em 35–50 min</span>
+                        <span>R$ 35,00 de pedido mínimo</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if outros_restaurantes %}
+                <div class="cardapio-links hero-links">
+                    <span>Mudar para:</span>
+                    {% for outro in outros_restaurantes %}
+                        <a href="{{ url_for('cardapio', restaurante=outro) }}">{{ outro }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="cardapio-search">
+                <input type="search" placeholder="Buscar no cardápio" />
+                <button type="button">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <main>
+
+        <a href="{{ url_for('carrinho') }}" class="cart-fixed-button">Carrinho</a>
+
+        <section class="combos-section">
+            <div class="section-header">
+                <h2>Combos populares</h2>
+                <p>Ofertas exclusivas para este restaurante.</p>
+            </div>
+            <div class="combo-grid">
+                {% for combo in combos %}
+                    <div class="combo-card">
+                        <div>
+                            <h3>{{ combo.nome }}</h3>
+                            <p>{{ combo.descricao }}</p>
+                        </div>
+                        <div class="combo-footer">
+                            <span>R$ {{ "%.2f" | format(combo.preco) }}</span>
+                            <button data-nome="{{ combo.nome }}" data-preco="{{ combo.preco }}" onclick="adicionarCarrinho(this)">Adicionar</button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% for categoria in menu %}
+            <section class="categoria">
+                <h2>{{ categoria.categoria }}</h2>
+                {% for item in categoria.itens %}
+                    <div class="item">
+                        <div class="item-meta">
+                            <span class="item-name">{{ item.nome }}</span>
+                            {% if item.descricao %}
+                                <span class="item-description">{{ item.descricao }}</span>
+                            {% elif item.origem %}
+                                <span class="item-origin">do {{ item.origem }}</span>
+                            {% endif %}
+                        </div>
+                        <span>R$ {{ "%.2f" | format(item.preco) }}</span>
+                        <button
+                            data-nome="{{ item.nome }}"
+                            data-preco="{{ item.preco }}"
+                            onclick="adicionarCarrinho(this)">
+                            Adicionar
+                        </button>
+                    </div>
+                {% endfor %}
+            </section>
+        {% endfor %}
+
+    </main>
+
+    <script src="{{ url_for('static', filename='cardapio.js') }}"></script>
+
+</body>
+
+</html>

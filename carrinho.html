@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='carrinho.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="70" width="70">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="36" width="36">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Seu Carrinho</h1>
+
+        <div id="lista"></div>
+
+        <div class="summary">
+            <div class="total" id="total"></div>
+            <div class="payment-area">
+                <div class="payment-title">
+                    <h3>Forma de pagamento</h3>
+                    <select id="paymentMethod" required>
+                        <option value="" selected disabled>Selecione uma forma de pagamento</option>
+                        <option value="Cartão de crédito">Cartão de crédito</option>
+                        <option value="PIX">PIX</option>
+                        <option value="Boleto">Boleto</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <div class="payment-info" id="paymentInfo">
+                    <div class="payment-section" id="cardSection">
+                        <h4>Dados do cartão</h4>
+                        <div class="field-group">
+                            <label for="cardName">Nome no cartão</label>
+                            <input type="text" id="cardName" placeholder="Nome como está no cartão">
+                        </div>
+                        <div class="field-group">
+                            <label for="cardNumber">Número do cartão</label>
+                            <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+                        <div class="card-row">
+                            <div class="field-group">
+                                <label for="cardExpiry">Validade</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="field-group">
+                                <label for="cardCvv">CVV</label>
+                                <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-section" id="pixSection">
+                        <h4>PIX</h4>
+                        <div class="field-group">
+                            <label for="pixKey">Chave PIX</label>
+                            <input type="text" id="pixKey" placeholder="CPF, e-mail ou telefone">
+                        </div>
+                        <div class="field-group">
+                            <label for="pixName">Nome do titular</label>
+                            <input type="text" id="pixName" placeholder="Nome registrado no PIX">
+                        </div>
+                    </div>
+                    <div class="payment-section" id="boletoSection">
+                        <h4>Boleto</h4>
+                        <p>Após finalizar a compra, o boleto será enviado para o seu e-mail cadastrado.</p>
+                    </div>
+                    <div class="payment-section" id="dinheiroSection">
+                        <h4>Dinheiro</h4>
+                        <p>Pagamento em dinheiro no momento da entrega. Informe se precisa de troco.</p>
+                        <div class="field-group">
+                            <label for="troco">Troco para</label>
+                            <input type="text" id="troco" placeholder="Ex: R$ 50,00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="button-clear" onclick="limparCarrinho()">
+                    Limpar Carrinho
+                </button>
+                <button class="button-checkout" onclick="finalizarCompra()" id="checkoutButton" disabled>
+                    Finalizar Compra
+                </button>
+            </div>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='carrinho.js') }}"></script>
+
+</body>
+
+</html>

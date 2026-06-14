@@ -1,0 +1,153 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(rgba(6, 10, 60, 0.75), rgba(6, 10, 60, 0.75)), url("fundo.jpg") center/cover no-repeat;
+    color: #ffffff;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(16, 31, 82, 0.95);
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+header .logo img {
+    width: auto;
+    height: 56px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth .usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+}
+
+.auth .button {
+    display: inline-flex;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #7283ff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+.login-card h1 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 1.9rem;
+}
+
+.login-card p {
+    text-align: center;
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+label {
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+input {
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+button {
+    margin-top: 8px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 999px;
+    background: #7283ff;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: #5868ff;
+}
+
+.cadastro,
+.voltar {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.cadastro a,
+.voltar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (max-width: 520px) {
+    .login-card {
+        padding: 28px;
+    }
+}

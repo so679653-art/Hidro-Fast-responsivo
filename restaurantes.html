@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurantes - Hidro Fast</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='restaurantes.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="100" width="100">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="40" width="40">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <main>
+
+        <h1>Restaurantes Disponíveis</h1>
+
+        <div class="restaurantes">
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='Boteco Badalado.png') }}" alt="Logo do Boteco Badalado" class="logo-restaurante">
+                <h2>Boteco Badalado</h2>
+                <p>Hambúrgueres artesanais</p>
+
+                <a href="{{ url_for('cardapio', restaurante='Boteco Badalado') }}" class="card-button">
+                    Ver Cardápio
+                </a>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='Pizzarela.png') }}" alt="Logo da Pizzarela" class="logo-restaurante">
+                <h2>Pizzarela</h2>
+                <p>Pizzas e massas</p>
+
+                <a href="{{ url_for('cardapio', restaurante='Pizzarela') }}" class="card-button">
+                    Ver Cardápio
+                </a>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='Japa G.png') }}" alt="Logo do Japa G" class="logo-restaurante">
+                <h2>Japa G</h2>
+                <p>Comida japonesa</p>
+
+                <a href="{{ url_for('cardapio', restaurante='Japa G') }}" class="card-button">
+                    Ver Cardápio
+                </a>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='Ponto do Baião.png') }}" alt="Logo do Ponto do Baião" class="logo-restaurante">
+                <h2>Ponto do Baião</h2>
+                <p>Lanches e bebidas</p>
+
+                <a href="{{ url_for('cardapio', restaurante='Ponto do Baião') }}" class="card-button">
+                    Ver Cardápio
+                </a>
+            </div>
+
+        </div>
+
+        {% if restaurantes_cadastrados %}
+        <section class="restaurantes-cadastrados">
+            <h2>Restaurantes cadastrados</h2>
+            <div class="restaurantes">
+                {% for r in restaurantes_cadastrados %}
+                <div class="card">
+                    <h2>{{ r["restaurante"] }}</h2>
+                    <p>{{ r["culinaria"] }} • {{ r["proprietario"] }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

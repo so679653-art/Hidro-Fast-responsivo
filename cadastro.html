@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Hidro Fast</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="60" width="60">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="40" width="40">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="cadastro-card">
+
+            <h1>Hidro Fast</h1>
+            <p>Crie sua conta</p>
+
+            <form action="{{ url_for('cadastrar') }}" method="POST">
+
+                <label>Nome Completo</label>
+                <input type="text" name="nome" required>
+
+                <label>E-mail</label>
+                <input type="email" name="email" required>
+
+                <label>Senha</label>
+                <input type="password" name="senha" required>
+                            
+                <label>Confirmar Senha</label>
+                <input type="password" name="confirmacao" required>
+                
+                <button type="submit">Cadastrar</button>
+
+            </form>
+
+            <div class="login-link">
+                <p>Já possui conta?</p>
+                <a href="/login">Entrar</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

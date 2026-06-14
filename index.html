@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidro Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="100" width="100">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="40" width="40">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="advantages-home">
+        <div class="advantages-left">
+            <h2>Vantagens de pedir com a Hidro Fast</h2>
+            <p>Descubra por que milhares de clientes escolhem a Hidro Fast para receber refeições rápidas, seguras e com muita variedade.</p>
+        </div>
+        <div class="advantages-right">
+            <div class="advantage-panel advantage-panel-top">
+                <h3>Entrega rápida e segura</h3>
+                <p>Receba sua comida quentinha, com agilidade e acompanhamento em tempo real.</p>
+                <a class="button" href="{{ url_for('restaurantes') }}">Ver restaurantes</a>
+            </div>
+            <div class="advantage-panel advantage-panel-bottom">
+                <h3>Variedade de sabores</h3>
+                <p>Escolha entre diversas opções: lanches, pizzas, sobremesas e muito mais.</p>
+                <a class="button" href="{{ url_for('cardapio') }}">Explorar cardápio</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hidro Fast: sua comida em tempo recorde</h1>
+            <p>Peça agora com os melhores restaurantes parceiros e receba de forma rápida, segura e prática.</p>
+            <div class="hero-actions">
+            <a class="button" href="{{ url_for('cadastro02') }}">Seja um parceiro</a>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

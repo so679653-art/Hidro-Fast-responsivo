@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Restaurante - Hidro Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" height="70" width="70">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="36" width="36">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="cadastro-card">
+
+            <h1>Cadastro de Restaurante</h1>
+            <p>Coloque seu negócio na rota do sucesso com a Hidro Fast.</p>
+
+            <form action="{{ url_for('cadastrar_restaurante') }}" method="POST">
+
+                <label>Nome do Restaurante</label>
+                <input type="text" name="restaurante" required>
+
+                <label>Nome do Proprietário</label>
+                <input type="text" name="proprietario" required>
+
+                <label>Tipo de culinária</label>
+                <input type="text" name="culinaria" placeholder="Ex: Pizza, Hambúrguer, Japonês" required>
+
+                <label>Telefone</label>
+                <input type="tel" name="telefone" placeholder="(00) 00000-0000" required>
+
+                <label>E-mail</label>
+                <input type="email" name="email" required>
+
+                <label>Senha</label>
+                <input type="password" name="senha" required>
+
+                <label>Confirmar Senha</label>
+                <input type="password" name="confirmacao" required>
+
+                <button type="submit">Cadastrar restaurante</button>
+
+            </form>
+
+            <div class="login-link">
+                <p>Voltar</p>
+                <a href="{{ url_for('cadastro02') }}">Escolher outro cadastro</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

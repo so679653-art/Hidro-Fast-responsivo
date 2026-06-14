@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Hidro Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro02.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+
+        <div class="auth">
+            {% if session.get("usuario") %}
+                <span class="usuario">
+                    <img src="{{ url_for('static', filename='usuario.png') }}" alt="ícone do usuário" height="40" width="40">
+                    {{ session["usuario"] }}
+                </span>
+                <a class="button" href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a class="button" href="{{ url_for('login') }}">Entrar</a>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <main class="cadastros">
+
+        <div class="cadastro-card">
+
+            <h2>Quer fazer entregas pela Hidro Fast?</h2>
+
+            <p>Cadastre-se agora como entregador e alcance mais corridas com apoio da nossa plataforma.</p>
+
+            <a href="{{ url_for('cadastro_entregador') }}" class="card-link">Cadastrar como entregador</a>
+
+            <div class="card-icon motorista">
+                <img src="{{ url_for('static', filename='entregador.png') }}" alt="Entregador">
+            </div>
+
+        </div>
+
+        <div class="cadastro-card">
+
+            <h2>Coloque seu restaurante na rota do sucesso!</h2>
+
+            <p>Abra seu restaurante para novos clientes e aumente suas entregas de forma fácil.</p>
+
+            <a href="{{ url_for('cadastro_restaurante') }}" class="card-link">Cadastrar restaurante</a>
+
+            <div class="card-icon restaurante">
+                <img src="{{ url_for('static', filename='restaurante.png') }}" alt="Restaurante">
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
